@@ -1,0 +1,303 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "DynaPuff", "Quicksand", system-ui, sans-serif;
+  --font-body: "Quicksand", "DynaPuff", system-ui, sans-serif;
+  --font-arabic: "Amiri", serif;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: var(--font-display);
+    color: #1e293b;
+    background-color: #dff4ff;
+    overflow-x: hidden;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .font-readable {
+    font-family: var(--font-body);
+  }
+
+  .font-arabic {
+    font-family: var(--font-arabic);
+  }
+}
+
+/* 3D Toy Button System */
+.toy-btn {
+  position: relative;
+  border-radius: 1.5rem;
+  border: 3px solid rgba(255, 255, 255, 0.92);
+  box-shadow:
+    0 6px 0 var(--toy-ledge, #0284c7),
+    0 10px 18px rgba(15, 23, 42, 0.14),
+    inset 0 3px 0 rgba(255, 255, 255, 0.55);
+  transition: transform 140ms cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 140ms ease;
+  cursor: pointer;
+  user-select: none;
+  touch-action: manipulation;
+}
+
+.toy-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+
+.toy-btn:active:not(:disabled) {
+  transform: translateY(4px) scale(0.98);
+  box-shadow:
+    0 2px 0 var(--toy-ledge, #0284c7),
+    0 4px 8px rgba(15, 23, 42, 0.12),
+    inset 0 2px 0 rgba(255, 255, 255, 0.45);
+}
+
+.toy-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.toy-card {
+  border-radius: 1.75rem;
+  border: 3px solid rgba(255, 255, 255, 0.95);
+  box-shadow:
+    0 8px 0 rgba(148, 163, 184, 0.25),
+    0 14px 28px rgba(15, 23, 42, 0.08),
+    inset 0 3px 0 rgba(255, 255, 255, 0.8);
+  touch-action: manipulation;
+}
+
+.toy-btn-sky {
+  background: linear-gradient(180deg, #38bdf8 0%, #0ea5e9 100%);
+  color: #ffffff;
+  --toy-ledge: #0369a1;
+}
+
+.toy-btn-yellow {
+  background: linear-gradient(180deg, #fde047 0%, #facc15 100%);
+  color: #713f12;
+  --toy-ledge: #ca8a04;
+}
+
+.toy-btn-coral {
+  background: linear-gradient(180deg, #fb7185 0%, #f43f5e 100%);
+  color: #ffffff;
+  --toy-ledge: #be123c;
+}
+
+.toy-btn-mint {
+  background: linear-gradient(180deg, #4ade80 0%, #22c55e 100%);
+  color: #ffffff;
+  --toy-ledge: #15803d;
+}
+
+.toy-btn-berry {
+  background: linear-gradient(180deg, #c084fc 0%, #a855f7 100%);
+  color: #ffffff;
+  --toy-ledge: #7e22ce;
+}
+
+.toy-btn-orange {
+  background: linear-gradient(180deg, #fb923c 0%, #f97316 100%);
+  color: #ffffff;
+  --toy-ledge: #c2410c;
+}
+
+.toy-btn-white {
+  background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+  color: #1e293b;
+  --toy-ledge: #cbd5e1;
+}
+
+/* Kawaii Keyframes */
+@keyframes floatSlow {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+@keyframes driftCloud {
+  0%,
+  100% {
+    transform: translateX(0px) translateY(0px);
+  }
+  50% {
+    transform: translateX(22px) translateY(-4px);
+  }
+}
+
+@keyframes twinkleStar {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(0.88) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.2) rotate(12deg);
+  }
+}
+
+@keyframes flutterFlight {
+  0%,
+  100% {
+    transform: translate(0px, 0px) rotate(-4deg);
+  }
+  25% {
+    transform: translate(12px, -10px) rotate(4deg);
+  }
+  50% {
+    transform: translate(24px, -2px) rotate(-3deg);
+  }
+  75% {
+    transform: translate(10px, 8px) rotate(5deg);
+  }
+}
+
+@keyframes spinSunSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes bubbleRise {
+  0% {
+    transform: translateY(16px) scale(0.92);
+    opacity: 0.35;
+  }
+  50% {
+    transform: translateY(-18px) scale(1.05);
+    opacity: 0.75;
+  }
+  100% {
+    transform: translateY(16px) scale(0.92);
+    opacity: 0.35;
+  }
+}
+
+@keyframes swayGentle {
+  0%,
+  100% {
+    transform: rotate(-5deg);
+  }
+  50% {
+    transform: rotate(5deg);
+  }
+}
+
+@keyframes popBounce {
+  0% {
+    transform: scale(0.86);
+    opacity: 0;
+  }
+  70% {
+    transform: scale(1.04);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 3.4s ease-in-out infinite;
+}
+
+.animate-drift-cloud {
+  animation: driftCloud 7.5s ease-in-out infinite;
+}
+
+.animate-twinkle {
+  animation: twinkleStar 2.6s ease-in-out infinite;
+}
+
+.animate-flutter {
+  animation: flutterFlight 6.5s ease-in-out infinite;
+}
+
+.animate-spin-sun {
+  animation: spinSunSlow 26s linear infinite;
+}
+
+.animate-bubble {
+  animation: bubbleRise 5.5s ease-in-out infinite;
+}
+
+.animate-sway {
+  animation: swayGentle 3.2s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+
+.animate-pop-bounce {
+  animation: popBounce 280ms cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+/* Memory card 3D flip */
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+.transform-style-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+}
+
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+/* Rainbow gradient border for Certificate */
+.rainbow-frame {
+  background: linear-gradient(
+    135deg,
+    #fb7185 0%,
+    #fb923c 18%,
+    #facc15 36%,
+    #4ade80 54%,
+    #38bdf8 72%,
+    #a855f7 90%,
+    #f472b6 100%
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-slow,
+  .animate-drift-cloud,
+  .animate-twinkle,
+  .animate-flutter,
+  .animate-spin-sun,
+  .animate-bubble,
+  .animate-sway,
+  .animate-pop-bounce {
+    animation: none !important;
+  }
+  .toy-btn {
+    transition: none !important;
+  }
+}
+
+@media print {
+  body {
+    background: #ffffff !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only-certificate {
+    box-shadow: none !important;
+    margin: 0 auto !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+}

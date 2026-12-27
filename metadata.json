@@ -1,0 +1,6 @@
+{
+  "name": "KidyFunverse",
+  "description": "Play, Learn, Grow with Islamic Values! Aplikasi edukasi anak usia 3–8 tahun dengan 20 pulau belajar dan 400 aktivitas seru.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
